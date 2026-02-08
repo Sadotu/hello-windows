@@ -1,0 +1,33 @@
+
+ICON GENERATION INSTRUCTIONS
+============================
+
+An SVG icon file has been created: icon.svg
+
+To create a proper .ico file for your application:
+
+METHOD 1 - Use Online Converter (Easiest):
+1. Open generate-icon.html in your web browser
+2. Click "Generate Icon" and "Download All Sizes"
+3. Go to https://convertico.com/ or https://convertio.co/png-ico/
+4. Upload the downloaded PNG files
+5. Convert to ICO format
+6. Save as icon.ico in this directory
+
+METHOD 2 - Use ImageMagick (If installed):
+1. Install ImageMagick: https://imagemagick.org/script/download.php
+2. Run: magick convert icon.svg -define icon:auto-resize=256,48,32,16 icon.ico
+
+METHOD 3 - Use the SVG directly (Windows 10+):
+1. Some Windows apps can use SVG files directly
+2. Rename icon.svg to icon.ico (basic support)
+
+METHOD 4 - Use Paint.NET or GIMP:
+1. Open icon.svg in Paint.NET or GIMP
+2. Export/Save as ICO format
+3. Include multiple sizes (16x16, 32x32, 48x48, 256x256)
+
+Once you have icon.ico:
+- Place it in the project directory
+- Run: dotnet build
+- The icon will appear in the taskbar and window title

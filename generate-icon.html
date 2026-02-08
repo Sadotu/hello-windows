@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Icon Generator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            text-align: center;
+        }
+        canvas {
+            border: 2px solid #ccc;
+            margin: 20px 0;
+        }
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 16px;
+            border-radius: 50px;
+            cursor: pointer;
+            margin: 10px;
+        }
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+        }
+        .instructions {
+            margin-top: 20px;
+            text-align: left;
+            background: #f5f5f5;
+            padding: 20px;
+            border-radius: 10px;
+            max-width: 600px;
+        }
+        .instructions ol {
+            margin: 10px 0;
+            padding-left: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Hello World App Icon Generator</h1>
+        <p>This will generate different sizes for the Windows icon</p>
+
+        <div id="canvases"></div>
+
+        <button onclick="generateIcon()">Generate Icon</button>
+        <button id="downloadBtn" onclick="downloadAllSizes()" style="display:none;">Download All Sizes</button>
+
+        <div class="instructions">
+            <h3>Instructions:</h3>
+            <ol>
+                <li>Click "Generate Icon" to create the icon images</li>
+                <li>Click "Download All Sizes" to download each size (16x16, 32x32, 48x48, 256x256)</li>
+                <li>Use an online ICO converter (like <a href="https://convertio.co/png-ico/" target="_blank">convertio.co</a>) to combine all PNGs into a single .ico file</li>
+                <li>Name the file <code>icon.ico</code> and place it in the project folder</li>
+                <li>Rebuild the application</li>
+            </ol>
+            <p><strong>Or use this quick method:</strong></p>
+            <ol>
+                <li>Download just the 256x256 PNG</li>
+                <li>Go to <a href="https://convertico.com/" target="_blank">convertico.com</a></li>
+                <li>Upload the PNG and convert to ICO</li>
+                <li>Download as <code>icon.ico</code> and place in project folder</li>
+            </ol>
+        </div>
+    </div>
+
+    <script>
+        const sizes = [16, 32, 48, 256];
+        let generatedImages = {};
+
+        function generateIcon() {
+            const container = document.getElementById('canvases');
+            container.innerHTML = '';
+            generatedImages = {};
+
+            sizes.forEach(size => {
+                const canvas = document.createElement('canvas');
+                canvas.width = size;
+                canvas.height = size;
+                const ctx = canvas.getContext('2d');
+
+                // Create gradient background
+                const gradient = ctx.createLinearGradient(0, 0, size, size);
+                gradient.addColorStop(0, '#667eea');
+                gradient.addColorStop(1, '#764ba2');
+                ctx.fillStyle = gradient;
+                ctx.fillRect(0, 0, size, size);
+
+                // Draw wave emoji or H
+                ctx.fillStyle = 'white';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+
+                if (size >= 32) {
+                    // For larger sizes, try to draw emoji
+                    ctx.font = `${size * 0.6}px Arial`;
+                    ctx.fillText('👋', size / 2, size / 2);
+                } else {
+                    // For small sizes, draw H
+                    ctx.font = `bold ${size * 0.7}px Arial`;
+                    ctx.fillText('H', size / 2, size / 2);
+                }
+
+                // Store the image data
+                generatedImages[size] = canvas.toDataURL('image/png');
+
+                // Add to display
+                const div = document.createElement('div');
+                div.style.display = 'inline-block';
+                div.style.margin = '10px';
+
+                const label = document.createElement('div');
+                label.textContent = `${size}x${size}`;
+                label.style.marginBottom = '5px';
+                label.style.fontWeight = 'bold';
+
+                div.appendChild(label);
+                div.appendChild(canvas);
+                container.appendChild(div);
+            });
+
+            document.getElementById('downloadBtn').style.display = 'inline-block';
+        }
+
+        function downloadAllSizes() {
+            sizes.forEach(size => {
+                const link = document.createElement('a');
+                link.download = `icon-${size}x${size}.png`;
+                link.href = generatedImages[size];
+                link.click();
+            });
+        }
+
+        // Generate on load
+        window.addEventListener('load', generateIcon);
+    </script>
+</body>
+</html>
